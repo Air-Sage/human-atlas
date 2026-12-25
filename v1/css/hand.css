@@ -1,0 +1,131 @@
+/* What one takes hold of: round pictures, the column in its five kinds, rows with eyes, sliders, choices, the row of organs, the names beside the picture, the section and its knob, the scale bar. Tokens and base: app.css */
+
+/* round pictures */
+.pic { width: 44px; height: 44px; flex: none; border-radius: 50%; background: #fff center / cover no-repeat; box-shadow: var(--low); transition: box-shadow .2s; overflow: hidden; } .dark .pic { background-color: #3a3f4a; }
+.pic.ic { display: grid; place-items: center; color: var(--accent); } .pic.ini { display: grid; place-items: center; font-size: 15px; font-weight: 600; color: var(--ink2); } .cv .pic.ini { width: 72px; height: 72px; font-size: 24px; margin: auto; }
+.pic img { width: 100%; height: 100%; display: block; object-fit: contain; animation: late .2s both; }
+
+/* the column */
+#col { position: absolute; left: calc(var(--m) - 4px); top: calc(50% - 8px); transform: translateY(-50%); z-index: 2; transition: opacity .2s, visibility .2s; }
+#col button { position: relative; display: flex; align-items: center; gap: 14px; height: 60px; padding: 0 16px 0 4px; font-size: 16px; line-height: 24px; color: var(--ink-soft); border-radius: 30px; text-align: left; white-space: nowrap; transition: color var(--t-press); } #col .pic { width: 48px; height: 48px; }
+#col [aria-current=true] { color: var(--ink); font-weight: 600; } #col button > span + svg { margin-left: -14px; } #col [aria-current=true] .pic { box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--accent); }
+#col small { display: block; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--ink2); }
+#col.way button { height: 68px; } #col.way button + button::before { content: ''; position: absolute; left: 27.5px; top: -5px; width: 1px; height: 10px; background: var(--thread); }
+#col .cvr { background-size: 86% auto; }
+/* the way to all nineteen layers hangs under the seventh picture and takes no part in the placing, so the seven stand where they stand */
+#col .all { position: absolute; left: 54px; top: 100%; height: 44px; padding: 0 12px; font-size: 14px; color: var(--ink2); gap: 4px; border-radius: var(--r-btn); } #col .all .ico { width: 16px; }
+/* progress of a layer runs round its picture; a layer that did not come loses its colour and keeps a broken ring */
+.pic.load { position: relative; overflow: visible; } .pic.load::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; background: conic-gradient(var(--accent) calc(var(--p, 0) * 360deg), var(--fill2) 0); -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px)); mask: radial-gradient(closest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px)); } #col .pic.load { box-shadow: none; }
+#col .failed .pic { filter: grayscale(1) opacity(.45); box-shadow: none; outline: 1.5px dashed var(--ink2); outline-offset: 2px; } #col .failed { color: var(--ink2); }
+
+/* what stands over the whole width: its title at the left, its slider at the right, the row of organs below */
+#title { position: absolute; left: var(--m); top: 80px; font-size: 28px; line-height: 38px; font-weight: 600; display: none; pointer-events: none; z-index: 2; }
+#spread { position: absolute; right: var(--m); top: 77px; width: var(--tw); height: 44px; display: none; align-items: center; gap: 14px; font-size: 14px; color: var(--ink2); white-space: nowrap; z-index: 5; } #spread input { flex: 1; min-width: 0; }
+[data-lay=full] #title { display: block; animation: late .24s both; } [data-lay=full] #spread.on { display: flex; animation: late .24s both; }
+[data-lay=full] #col, [data-lay=index] #col:not(.chapters), :is([data-word=cut], [data-word=half]) #col { opacity: 0; visibility: hidden; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 210px; height: 44px; border-radius: 22px; background: linear-gradient(var(--accent), var(--accent)) 0 50% / var(--v, 100%) 3px no-repeat, linear-gradient(var(--rail), var(--rail)) 0 50% / 100% 3px no-repeat; cursor: pointer; } input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: var(--low), 0 0 0 .5px var(--hair); } input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 50%; background: #fff; box-shadow: var(--low); } .dark input[type=range]::-webkit-slider-thumb { background: #dfe3ea; }
+#organs { position: absolute; left: 50%; bottom: 100px; transform: translateX(-50%); display: none; gap: 4px; z-index: 5; } #organs.on { display: flex; animation: late .24s both; } #organs button { width: 72px; height: 72px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 3px; font-size: 14px; line-height: 20px; color: var(--press); font-weight: 500; } #organs [aria-pressed=true] { color: var(--ink); font-weight: 600; } #organs [aria-pressed=true] .pic { box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--accent); }
+.coming img { position: absolute; filter: grayscale(1) contrast(.72); opacity: .44; } .dark .coming img { opacity: .3; } .coming { position: absolute; inset: 0; pointer-events: none; animation: come .3s; } .coming.gone { opacity: 0; transition: opacity .3s; } @keyframes come { from { opacity: 0; } }
+#feet { position: absolute; inset: 0; pointer-events: none; z-index: 2; } #feet .foot { pointer-events: auto; }
+.foot { position: absolute; left: 0; top: 0; width: 148px; min-height: 64px; padding: 8px; text-align: center; font-size: 16px; line-height: 24px; font-weight: 600; opacity: 0; z-index: 2; } .foot small { display: block; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--ink2); }
+
+/* names beside the picture, never on it */
+#lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+#lines path { fill: none; stroke: var(--lead-line); stroke-width: 1; } #lines circle { fill: var(--white); stroke: var(--ink); stroke-width: 1.5; } #lines .pick { fill: var(--accent); stroke: var(--white); } #lines .red { fill: var(--origin); } #lines .blue { fill: var(--insertion); }
+#names { position: absolute; inset: 0; pointer-events: none; } #names, #lines, #rule { transition: opacity .24s; } .hush #names, .hush #lines, .hush #rule { opacity: 0; transition: none; }
+#names > * { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 14px; line-height: 20px; color: var(--ink); border-radius: 6px; } #names .dim { color: var(--ink2); } #names small { display: block; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--ink2); } #names .pick { font-weight: 600; } #names .chip { margin: -4px 0 0; padding: 4px 10px; border-radius: var(--r-tag); background: var(--white); box-shadow: var(--low); }
+#names .tap { pointer-events: auto; cursor: pointer; } #names .tap::after { content: ''; position: absolute; inset: -12px auto -12px 50%; width: max(100% + 16px, 44px); transform: translateX(-50%); }
+
+/* the plane, the section beside the body, the scale bar */
+#knob { position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--white); box-shadow: var(--low); color: var(--accent); cursor: ns-resize; pointer-events: auto; touch-action: none; z-index: 3; }
+#film { position: absolute; display: none; font-size: 14px; color: var(--ink2); text-align: center; } #film.on { display: block; } #film img, #film canvas { width: 100%; height: 100%; }
+#rule { position: absolute; left: 0; top: 0; display: none; font-size: 14px; line-height: 20px; color: var(--ink2); text-align: center; white-space: nowrap; } #rule.on { display: block; } #rule i { display: block; height: 7px; margin-top: 4px; border: solid var(--ink); border-width: 0 1px 1px; opacity: .5; }
+/* B2: the section as a picture beside the small body; the ground under a hand that moves the plane; what is asked before the first photograph, on small windows in its place */
+#organs.on ~ #say { bottom: 184px; } @media (max-width: 760px) and (min-height: 500px) { #organs.on ~ #say { bottom: calc(266px + env(safe-area-inset-bottom)); } } @media (max-height: 499px) { #organs.on ~ #say { bottom: 122px; } }   /* a notice does not lie on the row of organs */
+#slab { position: absolute; filter: drop-shadow(0 18px 18px rgba(21, 24, 30, .13)); touch-action: none; } #slab:not([hidden]) { animation: late .24s both; } #slab.off { visibility: hidden; } .dark #slab { filter: drop-shadow(0 18px 18px rgba(0, 0, 0, .4)); } #grip { position: absolute; left: 0; touch-action: none; } #slab[hidden], #grip[hidden], #knob[hidden] { display: none; }
+#film canvas { display: block; filter: drop-shadow(0 18px 18px rgba(21, 24, 30, .13)); } #film.ask { display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 15px; line-height: 24px; color: var(--ink); } #film.ask b { font-size: 16px; } #film.ask p { max-width: 260px; margin: 4px 0 12px; color: var(--ink-soft); } #film.ask .acts { margin: 0; }
+.more .near { margin: 20px 0 0; }
+@media (max-width: 760px) and (min-height: 500px) { [data-word=cut][data-view=axial] header { justify-content: space-between; right: 8px; top: calc(8px + env(safe-area-inset-top)); } [data-word=cut][data-view=axial] :is(#home, #list span) { display: block; } [data-word=cut][data-view=axial] #shutb { display: none; } [data-word=cut][data-view=axial] header .quiet { width: auto; padding: 0 12px; background: none; box-shadow: none; color: var(--ink2); } [data-word=cut][data-view=axial] #askb { width: 44px; padding: 0; } }
+
+/* rows with eyes, choices, legend */
+.range { display: flex; align-items: center; gap: 14px; height: 44px; margin-top: 16px; font-size: 14px; color: var(--ink2); white-space: nowrap; } .range input { flex: 1; min-width: 0; }
+.rows { margin: 12px -12px 0 -4px; } .rows > div { display: flex; align-items: center; height: 44px; } .rows > i { display: block; height: 10px; } .rows .name { flex: 1; min-width: 0; height: 44px; display: flex; align-items: center; gap: 12px; padding: 0 4px; text-align: left; border-radius: 22px; } .rows .pic { width: 32px; height: 32px; } .rows b { font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rows small { font-size: 14px; color: var(--ink2); margin-left: 8px; }
+.tiny { width: 44px; height: 44px; display: grid; place-items: center; color: var(--ink2); flex: none; } .tiny[aria-pressed=true] { color: var(--ink); } .rows .is-off b, .rows .is-off small { color: var(--ink2); } .rows .is-off .pic { opacity: .45; } .rows .is-half .pic { opacity: .5; }
+.rows .tiny:is([data-act=only], [data-act=halfl]) { opacity: 0; pointer-events: none; transition: opacity var(--t-press); } .rows > div:is(:focus-within, .open) .tiny, .rows .tiny[data-act=halfl][aria-pressed=true] { opacity: 1; pointer-events: auto; }
+.tree { margin-left: 0; } .tree .tiny[aria-pressed=true] { color: var(--ink2); } .tree .name { padding: 0; border-radius: var(--r-btn); } .tree > div:not(:has(.tiny)) .name { padding-right: 14px; } .tree .name .ico { margin-left: auto; flex: none; color: var(--ink2); width: 16px; }
+.seg, .chips { display: flex; flex-wrap: wrap; gap: 2px; width: fit-content; max-width: 100%; background: var(--track); border-radius: var(--r-btn); } .seg button, .chips button { height: 44px; min-width: 44px; padding: 0 14px; font-size: 15px; font-weight: 500; color: var(--press); transition: background var(--t-press), color var(--t-press); } .seg [aria-pressed=true], .chips [aria-pressed=true] { background: var(--white); color: var(--ink); box-shadow: var(--low); }
+.both { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 4px 0 24px; } .both + .lead { margin-top: 0; } .lead + .seg { margin-top: 16px; } .seg + .lead { margin-top: 16px; } .acts + .seg { margin-top: 12px; }
+.legend { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; margin-top: 16px; } .legend :is(span, button) { display: flex; align-items: center; gap: 10px; height: 36px; font-size: 15px; } .legend i { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+/* where a held part lies in the body, when the picture is so near that one cannot see it: a small standing figure at the right of the name */
+#where { position: absolute; right: 44px; top: 0; width: 56px; height: 120px; pointer-events: none; animation: late .24s both; } #where svg { width: 100%; height: 100%; display: block; } #where path { fill: var(--rail); } #where rect { fill: var(--accent); }
+
+/* B1: 全部 19 层. The two words of the way back stand in the line of the headline, so that nothing moves when they come */
+.redo { float: right; display: flex; margin-top: 2px; } .redo[hidden] { display: none; } .redo button { height: 44px; padding: 0 9px; font-size: 14px; font-weight: 500; color: var(--ink); border-radius: var(--r-btn); }
+.peel > div { position: relative; flex: 1; min-width: 0; height: 44px; } .peel input { position: relative; display: block; width: 100%; }
+.peel .ticks { position: absolute; left: 12px; right: 12px; top: 50%; height: 0; } .ticks i { position: absolute; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%; background: #a9afb9; } .ticks .did { background: var(--accent); } .dark .ticks i { background: #6d7582; } .dark .ticks .did { background: var(--accent); }
+.ticks i:nth-child(2) { left: 16.667%; } .ticks i:nth-child(3) { left: 33.333%; } .ticks i:nth-child(4) { left: 50%; } .ticks i:nth-child(5) { left: 66.667%; } .ticks i:nth-child(6) { left: 83.333%; } .ticks i:nth-child(7) { left: 100%; }
+/* what is shown is no station of the slider: the thumb is hollow, says so, and waits at the uppermost layer */
+.peel output { position: absolute; left: calc(12px + (100% - 24px) * var(--at, 0)); top: 34px; transform: translateX(-50%); font-size: 14px; line-height: 20px; color: var(--ink2); opacity: 0; transition: opacity var(--t-press); pointer-events: none; } .peel.own output { opacity: 1; }
+.peel.own input::-webkit-slider-thumb { background: var(--ground); box-shadow: inset 0 0 0 1.5px var(--ink2); } .peel.own input::-moz-range-thumb { background: var(--ground); box-shadow: inset 0 0 0 1.5px var(--ink2); }
+.layers .rows > div { border-radius: 22px; } .leaf .rows > div { content-visibility: auto; contain-intrinsic-height: 44px; } .rows .pic.load::after { inset: -3px; } .rows .is-off .pic.load { opacity: 1; }
+.rows .lost .pic { filter: grayscale(1); outline: 1.5px dashed var(--ink2); outline-offset: 1px; } .rows .lost .tiny:not(:last-child) { display: none; }
+.legend button { height: 44px; margin: 0 0 0 -10px; padding: 0 10px; border-radius: var(--r-btn); text-align: left; transition: background var(--t-press); } .legend [aria-pressed=true] { font-weight: 600; background: var(--fill); }
+
+.layers > .la { white-space: nowrap; }
+/* where there is little room the two other signs take it only when they are wanted, else the longest name would lose its number */
+@media (hover: none), (max-width: 1180px) { .rows .tiny:is([data-act=only], [data-act=halfl]) { display: none; } .rows > div:is(.open, :hover, :focus-within) .tiny, .rows .tiny[data-act=halfl][aria-pressed=true] { display: grid; } }
+@media (hover: hover) {
+  .redo button:hover, .legend button:hover { background: var(--fill); }
+  #col button:not([aria-current=true]):hover { color: var(--ink); } #col button:not([aria-current=true]):not(.all):not(:has(.load)):hover .pic { box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--rail); } #col .all:hover, .foot:hover { background: var(--fill); }
+  .seg button:not([aria-pressed=true]):hover, .chips button:not([aria-pressed=true]):hover, .tiny:hover { color: var(--ink); background: var(--fill); } .rows > div:hover .tiny { opacity: 1; pointer-events: auto; } #names .tap:hover { font-weight: 600; }
+}
+
+@media (max-width: 1180px) and (min-width: 761px) { #title { font-size: 24px; } }
+@media (max-height: 780px) and (min-width: 761px) { #col button { height: 56px; } #col.way button { height: 64px; } #col .pic { width: 44px; height: 44px; } #col.way button + button::before { left: 25.5px; } #col.chapters button { height: 54px; } #col.small button { height: 56px; } }
+/* the figure reaches under the words */
+@media (min-width: 761px), (max-height: 499px) { #stage::after { content: ''; position: absolute; top: 0; bottom: 0; right: 0; left: calc(var(--tr) - 132px); background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ground) 14%, transparent) 36px, color-mix(in srgb, var(--ground) 52%, transparent) 76px, color-mix(in srgb, var(--ground) 88%, transparent) 112px, var(--ground) 138px); opacity: 0; transition: opacity .2s; pointer-events: none; } .over #stage::after { opacity: .94; } }
+/* narrow or low: something seen from near reaches under the column, so ground lies behind it */
+@media (min-width: 761px), (max-height: 499px) { .under #col::before { content: ''; position: absolute; z-index: -1; left: -40px; top: -100vh; width: 210px; height: 300vh; background: linear-gradient(90deg, var(--ground) 62%, transparent); pointer-events: none; } }
+@media (min-width: 761px) and (min-height: 500px) { .under header::before { content: ''; position: absolute; z-index: -1; left: calc(-1 * var(--m)); top: -24px; right: -56px; height: 112px; background: linear-gradient(90deg, var(--ground) calc(100% - 64px), transparent); -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); pointer-events: none; } }   /* the same for 目录, which reaches further to the right than the column */
+@media (max-width: 1180px) and (min-width: 761px), (max-height: 499px) { .busy #col::before { content: ''; position: absolute; z-index: -1; left: -40px; top: -100vh; width: 210px; height: 300vh; background: linear-gradient(90deg, var(--ground) 62%, transparent); pointer-events: none; } }
+
+@media (max-width: 760px) and (min-height: 500px) {
+  #col { left: auto; right: 12px; top: calc(166px + env(safe-area-inset-top)); transform: none; } #col button { flex-direction: column; gap: 3px; height: 74px; padding: 3px 2px 0; font-size: 14px; line-height: 20px; width: 56px; border-radius: 16px; } #col .pic { width: 44px; height: 44px; } #col .all { display: none; }
+  /* the seven layers belong to the whole body; one step in the picture needs the width */
+  .deep #col:not(.way):not(.chapters):not(.strip), .asking #col, .asking #title, .asking #spread { opacity: 0; visibility: hidden; }
+  #col.way { left: 0; right: 0; top: calc(var(--cl) - 100px); display: flex; justify-content: space-between; padding: 0 10px; } #col.way button { width: 60px; height: 92px; text-align: center; gap: 6px; } #col.way button + button::before { display: none; } #col.way::before { content: ''; position: absolute; left: 40px; right: 40px; top: 25px; height: 1px; background: var(--way); } #col.way .pic { position: relative; box-shadow: var(--low), 0 0 0 4px var(--ground); } #col.way [aria-current=true] .pic { box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--accent), 0 0 0 8px var(--ground); } #col.way.few { right: auto; justify-content: flex-start; padding: 0 0 0 12px; } #col.way.few button { margin-right: 24px; } #col.way.few::before { left: 42px; right: 54px; } #col.way small { line-height: 18px; white-space: nowrap; }
+  #col.strip { left: 0; right: 0; top: calc(var(--cl) - 106px); transform: none; display: flex; overflow-x: auto; padding: 6px 28px 0 12px; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fl, 0px), #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--fl, 0px), #000 calc(100% - 28px), transparent); } #col.strip::-webkit-scrollbar { display: none; } #col.strip button { width: 76px; height: 80px; flex: none; text-align: center; white-space: nowrap; }
+  #col.chapters { left: 0; right: 0; top: 60px; display: flex; overflow-x: auto; padding: 0 12px; scrollbar-width: none; } #col.chapters::-webkit-scrollbar { display: none; } #col.chapters button { width: 66px; height: 80px; flex: none; padding-top: 6px; }
+  #title { top: calc(60px + env(safe-area-inset-top)); right: 20px; font-size: 22px; line-height: 30px; } #spread { left: 32px; right: 32px; width: auto; top: auto; bottom: calc(84px + env(safe-area-inset-bottom)); } .grown #spread { transform: translateY(-48px); } .foot { width: 112px; font-size: 16px; line-height: 20px; min-height: 48px; padding: 4px; } .foot small { line-height: 18px; }
+  #organs { left: 0; right: 0; bottom: 182px; transform: none; overflow-x: auto; gap: 0; padding: 4px 12px 0; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); } #organs::-webkit-scrollbar { display: none; } #organs button { flex: none; width: 64px; }
+  /* the list begins higher than other words, so does the notice: over the feet, not over the slider */
+  .busy.deep[data-word=layers] #say { top: calc(var(--cl) - 180px); }
+  /* a group with a sentence: the way up stands in the line of its name, so that the button is still seen on a short phone */
+  .leaf.told > .link:not(.end) { float: right; margin: 0 -4px 0 0; padding: 0 4px; }
+  #rule { display: none !important; } #where { right: 0; top: 4px; width: 44px; height: 94px; }
+  #film.ask { display: grid; align-content: center; justify-items: center; gap: 12px; padding: 0 28px; font-size: 15px; line-height: 24px; color: var(--ink); } #film.ask small { display: block; font-size: 14px; line-height: 22px; color: var(--ink2); }
+}
+/* the third and later addresses of 整体 that lie on a phone picture: names and colours need its whole width */
+@media (max-width: 760px) and (min-height: 500px) { [data-word=names] #col, [data-view=top] #col, [data-view=bottom] #col { opacity: 0; visibility: hidden; } }
+/* a short phone: smaller rounds, all seven above the bar */
+@media (max-width: 760px) and (min-height: 500px) and (max-height: 759px) { #col:not(.way):not(.strip):not(.chapters) { top: calc(158px + env(safe-area-inset-top)); } #col:not(.way):not(.strip):not(.chapters) button { height: 54px; padding-top: 0; gap: 0; line-height: 18px; } #col:not(.way):not(.strip):not(.chapters) .pic { width: 36px; height: 36px; }
+  /* the names stand close here: the ring takes its room from the picture */
+  #col:not(.way):not(.strip):not(.chapters) [aria-current=true] .pic { width: 32px; height: 32px; margin: 2px 0; } #col:not(.way):not(.strip):not(.chapters) .pic.load::after { inset: -2px; } }
+@media (max-width: 760px) and (min-height: 500px) and (max-height: 739px) { #col.way { top: calc(var(--cl) - 82px); } #col.way button { height: 70px; gap: 4px; } #col.way small { display: none; } }
+
+@media (max-height: 499px) {
+  /* the ground behind the rounds runs to the edges of the window and fades above and to the right: nowhere is its border seen */
+  :is(.under, .busy):has(#col:not(.none))::before { content: ''; position: fixed; z-index: 1; left: 0; top: 0; bottom: 0; width: 200px; background: linear-gradient(90deg, var(--ground) 136px, transparent); pointer-events: none; } :is(.under, .busy) #col::before { display: none; } #col { -webkit-mask-image: linear-gradient(transparent, #000 16px); mask-image: linear-gradient(transparent, #000 16px); }
+  #col { top: 40px; bottom: 0; transform: none; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding: 20px 0 44px 16px; left: 0; width: 184px; pointer-events: none; } #col button { pointer-events: auto; } #col::-webkit-scrollbar { display: none; } #col button > span + svg { margin-left: -10px; } #col button, #col.small button, #col.chapters button { height: 45px; gap: 10px; padding: 0 4px; font-size: 14px; line-height: 18px; } #col .pic { width: 36px; height: 36px; } #col.way button { height: 51px; } #col.way button + button::before { left: 21.5px; height: 14px; top: -7px; } #col small { line-height: 16px; } #col .all { position: relative; left: 0; top: 0; }
+  /* the bar with its choices is so wide that it stands under the column: the column ends above it and scrolls */
+  .grown:not([data-lay=full]) #col { bottom: 66px; }
+  #title { top: 60px; font-size: 22px; line-height: 30px; max-width: 150px; word-break: keep-all; } [data-view=six] #title { max-width: none; } #spread { top: 56px; } .foot { width: 112px; font-size: 14px; line-height: 18px; min-height: 44px; padding: 4px; } .foot small { line-height: 16px; }
+  #organs { bottom: 68px; gap: 2px; } #organs button { width: 52px; height: 48px; font-size: 0; gap: 0; } #organs .pic { width: 40px; height: 40px; } #where { display: none; }
+  #film.ask { display: grid; align-content: center; justify-items: center; gap: 12px; font-size: 15px; line-height: 24px; color: var(--ink); } #film.ask small { display: block; font-size: 14px; line-height: 22px; color: var(--ink2); }
+}
+
+/* E: names of what is seen, set by the engine (js/engine/labels.js) */
+.auto { position: absolute; inset: 0; pointer-events: none; transition: opacity .24s; } .auto.off, .hush .auto { opacity: 0; transition: none; } .auto.off .lb { pointer-events: none; }
+.auto svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .auto path { fill: none; stroke: var(--lead-line); stroke-width: 1; } .auto circle { fill: var(--white); stroke: var(--ink); stroke-width: 1.5; } .auto path.sel { stroke: var(--accent); } .auto circle.sel { fill: var(--accent); stroke: var(--white); }
+.lb { position: absolute; padding: 0; margin-top: -10px; font-size: 14px; line-height: 20px; color: var(--ink); white-space: nowrap; overflow: visible; pointer-events: auto; cursor: pointer; text-align: left; } .lb.l { text-align: right; } .lb.m { text-align: center; } .lb.sel { font-weight: 600; } .lb::after { content: ''; position: absolute; inset: -7px -8px; } @media (pointer: coarse) { .lb::after { inset: -12px auto -12px 50%; width: max(100% + 16px, 44px); transform: translateX(-50%); } } @media (hover: hover) { .lb:hover { color: var(--accent); } }
+/* E end */
