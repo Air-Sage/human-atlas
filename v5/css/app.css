@@ -1,0 +1,139 @@
+/* 人体图谱, the light gallery. One sweep of light, one body on it, almost no surfaces. What is held keeps its colour, everything else turns to porcelain.
+   Order of the page: a column of pictures at the left, the words at the right, and between them one axis (--axis) that body, tool bar and notices share.
+   Three files: app.css (this one: tokens, base, stage, head line, bar, notice), hand.css (what one takes hold of: round pictures, column, rows, sliders, section), words.css (what one reads: words, answers, contents).
+   What the page is doing stands on <body>, written by js/ui/shell.js alone: data-tool, data-lay (home words full index), data-word (first word of the address, "scene" in a scene) and the classes first-page, busy (seen from near), deep (one step or more in), answer, asking, grown (options open), steps, dead. */
+:root {
+  /* ground */
+  --ground: #f5f6f8; --light: #fdfdfe; --edge: #e9ebef; --wall: #f1f2f5;
+  /* ink */
+  --ink: #15181e; --ink2: #565d69; --ink-soft: rgba(21, 24, 30, .75); --press: rgba(21, 24, 30, .8); --ink-hover: #2b303a; --on-ink: #fff;
+  /* quiet fills and hairlines */
+  --track: rgba(21, 24, 30, .04); --fill: rgba(21, 24, 30, .06); --fill2: rgba(21, 24, 30, .1); --hair: rgba(21, 24, 30, .14); --thread: rgba(21, 24, 30, .24); --lead-line: rgba(21, 24, 30, .34); --rail: rgba(21, 24, 30, .16); --way: #d5d9e0;
+  /* the only surface, the only colour */
+  --white: #fff; --accent: #1d5bff; --origin: #c23b34; --insertion: #2f63c9;
+  /* the two shadows of things that float; there is no third */
+  --soft: 0 0 0 .5px rgba(21, 24, 30, .05), 0 1px 2px rgba(21, 24, 30, .05), 0 .75rem 2rem -.5rem rgba(21, 24, 30, .18);
+  --low: 0 0 0 .5px rgba(21, 24, 30, .05), 0 1px 2px rgba(21, 24, 30, .06), 0 .25rem .625rem -.1875rem rgba(21, 24, 30, .12);
+  /* round corners */
+  --r-bar: 1.125rem; --r-field: .875rem; --r-btn: .75rem; --r-tag: .625rem;
+  /* grid. Every length of the three files is in rem, and a rem is 16 px times --u: 1 up to a window of 1520 x 900, 1.45 at most on a large desk (the same number is L.u in js/ui/shell.js). On a wide one the head line and
+     the two columns stand in a frame of 1.55 times the height; --side is what lies outside of it at either side */
+  --u: clamp(1px, min(100vw / 1520, 100vh / 900), 1.45px); --side: max(0px, min((100vw - 155vh) / 2 - 2.5rem, 50vw - 760px));
+  /* type grows a little more than the rest there: what is read (--small 14 px, 21 on the largest desk) and what is seen from the other side of the room (headlines, see words.css). --more is nothing on a common desk */
+  --more: calc(var(--u) - 1px); --small: calc(.875rem + var(--more) * 1.6);
+  --m: calc(2.5rem + var(--side)); --tw: 21rem; --axis: calc(50vw - 7.125rem); --cl: 0px;   /* --axis, --cl: js/ui/shell.js sets them to the pixel; these hold until it is here */
+  /* motion */
+  --out: cubic-bezier(.2, .8, .2, 1); --dive: cubic-bezier(.2, .75, .15, 1);
+  --t-press: .15s; --t-out: .16s; --t-in: .24s; --t-words: .32s; --t-chalk: .34s;
+  /* type */
+  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+.dark {
+  --ground: #17191e; --light: #272b33; --edge: #101216; --wall: #15171b;
+  --ink: #f1f3f6; --ink2: #a3abb7; --ink-soft: rgba(255, 255, 255, .8); --press: rgba(255, 255, 255, .84); --ink-hover: #fff; --on-ink: #15181e;
+  --track: rgba(255, 255, 255, .05); --fill: rgba(255, 255, 255, .09); --fill2: rgba(255, 255, 255, .15); --hair: rgba(255, 255, 255, .16); --thread: rgba(255, 255, 255, .26); --lead-line: rgba(255, 255, 255, .4); --rail: rgba(255, 255, 255, .2); --way: #3a3f4a;
+  --white: #2b2f38; --accent: #7ea2ff; --origin: #ee7a72; --insertion: #86a9ff;
+  --soft: 0 0 0 .5px rgba(255, 255, 255, .08), 0 .75rem 2rem -.5rem rgba(0, 0, 0, .6); --low: 0 0 0 .5px rgba(255, 255, 255, .08), 0 .25rem .625rem -.1875rem rgba(0, 0, 0, .5);
+}
+:root { --sweep: radial-gradient(56% 64% at var(--axis) 42%, var(--light), transparent), linear-gradient(var(--wall) 0, var(--ground) 45%, var(--wall) 78%, var(--edge) 100%); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: calc(16 * var(--u)); } html, body { height: 100%; overflow: hidden; } body { position: relative; overflow: clip; }   /* clip: a veil or a line that reaches over the edge must not let the focus push the page aside */
+body { font: 400 .9375rem/1.5625rem var(--font); color: var(--ink); background: var(--ground); -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+button, input { font: inherit; color: inherit; border: 0; background: none; border-radius: var(--r-btn); }
+button { cursor: pointer; touch-action: manipulation; }
+:focus { outline: none; } :focus-visible { outline: 2px solid var(--accent); outline-offset: -.25rem; }   /* inside: a ring round a cross at the edge of a column would be cut off */
+/* every press is felt at once, and let go in .12 s: a step darker and a little smaller. scale and background-image are used for nothing else, so what a button does with its place and its ground stays */
+@media (prefers-reduced-motion: no-preference) { button { transition: color var(--t-press), background-color var(--t-press), opacity var(--t-press), box-shadow .12s, scale .12s var(--out) !important; } }
+button:active:not(:disabled) { scale: .97; background-image: linear-gradient(var(--fill2), var(--fill2)) !important; transition-duration: 0s !important; } .main:active:not(:disabled), #say button:active { background-image: linear-gradient(color-mix(in srgb, var(--on-ink) 20%, transparent), color-mix(in srgb, var(--on-ink) 20%, transparent)) !important; }
+/* what is laid in its place by a transform (names, figures, knob) would shrink towards the corner of the window and slip away from under the pointer */
+#names button:active, #feet button:active, #knob:active { scale: none; }
+[hidden] { display: none !important; }
+#icons { position: absolute; }
+.ico { width: 1.25rem; height: 1.25rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.off { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.only-phone { display: none; }
+
+/* the sweep: a pool of light on the wall behind the body, the floor a little darker in front. The engine paints the same one, so nothing jumps when its first picture comes */
+#stage { position: absolute; inset: 0; z-index: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; transition: opacity .2s; background: var(--sweep); }
+#stage:focus-visible { outline-offset: -.25rem; }
+#gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* seen from near, the body sinks into the light before it reaches the tool bar. The ground is laid over the picture instead of a mask on the canvas: a mask costs every single picture, this sheet is painted once */
+#stage.point { cursor: pointer; } #stage.grab { cursor: grab; } #stage.turning, #stage.held { cursor: grabbing; }
+#tag { position: absolute; left: 0; top: 0; padding: .375rem .75rem; border-radius: var(--r-tag); background: var(--white); box-shadow: var(--low); font-size: var(--small); line-height: 1.25rem; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .12s; z-index: 4; } #tag.on { opacity: 1; }
+
+/* head line */
+header { position: absolute; left: var(--m); top: 1.5rem; height: 2.75rem; display: flex; align-items: center; gap: .75rem; z-index: 3; pointer-events: none; } header button { pointer-events: auto; }
+#home { font-size: 1.0625rem; font-weight: 600; height: 2.75rem; padding: 0 .5rem; margin-left: -.5rem; }
+header nav { display: flex; align-items: center; gap: .5rem; }
+.quiet { height: 2.75rem; padding: 0 .75rem; font-size: var(--small); color: var(--ink2); display: inline-flex; align-items: center; justify-content: center; gap: .5rem; transition: color var(--t-press), background var(--t-press); }
+#askb, #shutb { display: none; }
+
+/* the finder stands over the words, so that a question and its answer are one column */
+#ask { position: absolute; right: var(--m); top: 1.5rem; width: var(--tw); height: 2.75rem; z-index: 7; }
+#ask > .ico { position: absolute; left: .875rem; top: 50%; margin-top: -.625rem; color: var(--ink2); pointer-events: none; }
+#q { width: 100%; height: 100%; padding: 0 2.75rem; font-size: 1rem; background: var(--white); border-radius: var(--r-field); box-shadow: var(--low); text-overflow: ellipsis; transition: box-shadow var(--t-press); } #q::placeholder { color: var(--ink2); opacity: 1; font-size: .9375rem; } #q:focus { outline: none; box-shadow: 0 0 0 2px var(--accent), var(--low); }
+#key { position: absolute; right: .75rem; top: 50%; width: 1.375rem; height: 1.375rem; margin-top: -.6875rem; border-radius: .375rem; background: var(--fill); color: var(--ink2); font-size: var(--small); line-height: 1.375rem; text-align: center; pointer-events: none; }
+#wipe { position: absolute; right: 0; top: 0; width: 2.75rem; height: 100%; display: none; place-items: center; color: var(--ink2); } #ask.full #wipe { display: grid; } #ask.full #key, .asking #key { display: none; }
+
+/* one bar for the four ways to look, and to the right of them what the pressed one can do */
+/* The tools never move: --bax is the middle of the free picture, --bw what the four of them measure. The options grow to the right and scroll there when the window ends */
+#bar { --bl: max(.75rem, calc(var(--bax, var(--axis)) - var(--bw, 24.125rem) / 2)); position: absolute; left: var(--bl); bottom: 1.5rem; width: max-content; max-width: calc(100vw - var(--bl) - .75rem); white-space: nowrap; height: 3.5rem; padding: .375rem; display: flex; align-items: center; gap: .25rem; background: var(--white); border-radius: var(--r-bar); box-shadow: var(--soft); z-index: 6; }
+#bar .tool { flex: none; height: 2.75rem; padding: 0 1rem 0 .8125rem; display: flex; align-items: center; gap: .5rem; font-size: .9375rem; font-weight: 500; color: var(--ink2); transition: background var(--t-press), color var(--t-press); } #bar .tool[aria-pressed=true] { color: var(--ink); background: var(--fill); } #bar .tool[aria-pressed=true] .ico { color: var(--accent); }
+#opts { display: none; align-items: center; gap: 2px; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent); } #opts::-webkit-scrollbar { display: none; } .grown #opts { display: flex; animation: late .2s both; } #opts::before, #opts i { content: ''; width: 1px; height: 1.25rem; margin: 0 .5rem; background: var(--hair); flex: none; } #opts .opt { flex: none; height: 2.75rem; min-width: 2.75rem; padding: 0 .75rem; font-size: .9375rem; color: var(--ink2); transition: background var(--t-press), color var(--t-press); } #opts .opt[aria-pressed=true] { color: var(--ink); background: var(--fill); font-weight: 500; }
+@keyframes late { from { opacity: 0; } }
+
+/* the notice, over the bar. It may carry one word to press */
+#say { position: absolute; left: var(--axis); bottom: 6rem; transform: translate(-50%, .5rem); padding: .625rem 1.125rem; width: max-content; max-width: min(27.5rem, calc(100vw - 2.5rem)); background: var(--ink); color: var(--on-ink); font-size: var(--small); line-height: 1.375rem; border-radius: var(--r-btn); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s, transform .3s var(--out), visibility 0s .2s; z-index: 9; } #say.on { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .3s, transform .3s var(--out); }
+#say.live { pointer-events: auto; padding-right: .5rem; } #say button { height: 1.75rem; margin: -.1875rem 0 -.1875rem .625rem; padding: 0 .625rem; border-radius: .5rem; color: inherit; font-weight: 600; position: relative; } #say button::after { content: ''; position: absolute; inset: -.5625rem -.25rem; }
+
+/* without 3D the bar and the column cannot do anything */
+.dead #bar, .dead #col:not(.chapters) { opacity: .4; pointer-events: none; }
+/* no body can be drawn: a picture of it stands in its place */
+.flat #stage::before { content: ''; position: absolute; left: 0; width: calc(2 * var(--axis) - 1rem); top: clamp(1.875rem, 4.8vh, 2.875rem); bottom: 7.25rem; background: var(--still, url(../pic/f-body.webp)) center / var(--fit, contain) no-repeat; }
+[data-lay=index] #bar, [data-lay=index] #ask { display: none; } [data-lay=index] header { left: 0; right: 0; top: 0; height: 4.75rem; padding: 1.5rem var(--m) .5rem; pointer-events: none; } [data-lay=index] header button { pointer-events: auto; } [data-lay=index] #list { color: var(--ink); background: var(--fill); }
+
+/* a pointer that hovers never wins over what is chosen, and a finger does not hover */
+@media (hover: hover) {
+  .quiet:hover, #wipe:hover { color: var(--ink); background: var(--fill); } #q:hover:not(:focus) { box-shadow: var(--low), 0 0 0 1px var(--fill2); }
+  #bar .tool:hover { color: var(--ink); } #opts .opt:hover { color: var(--ink); background: var(--fill); } #say button:hover { background: color-mix(in srgb, var(--on-ink) 16%, transparent); }
+}
+
+@media (max-width: 1180px) and (min-width: 761px) { :root { --side: 0px; --m: 1.75rem; --tw: 17.5rem; --axis: calc(50vw - 5.375rem); } #bar .tool { padding: 0 .75rem 0 .625rem; } }
+@media (max-width: 1340px) and (min-width: 761px) { #opts .opt { padding: 0 .625rem; } #opts::before, #opts i { margin: 0 .3125rem; } }
+@media (max-width: 860px) and (min-width: 761px) { #opts .opt { padding: 0 .4375rem; } #opts::before, #opts i { margin: 0 .1875rem; } }   /* a tablet on end: 按部位 向四周 | 六个系统 一个器官 all have room */
+@media (max-width: 799px) and (min-width: 761px) { #opts .opt { padding: 0 .25rem; min-width: 2.5rem; } #opts { gap: 1px; } }
+
+/* phone: the picture above and up to the edge of the glass, the words on the bare ground below, the bar at the thumb */
+@media (max-width: 760px) and (min-height: 500px) {
+  :root { --axis: 50vw; --cl: clamp(20.625rem, 53.08vh, 28rem); }
+  .flat #stage::before { width: 100%; top: 4.625rem; bottom: auto; height: calc(var(--cl) - 5.5rem); }
+  :root { --m: 1.25rem; } .only-phone { display: block; }
+  header { top: calc(.5rem + env(safe-area-inset-top)); right: .5rem; justify-content: space-between; }
+  #askb, #shutb { width: 2.75rem; padding: 0; border-radius: 50%; } [data-lay=full] #askb { display: inline-flex; }
+  /* one step in, the head line is three white discs: contents, question, out */
+  .deep #home, .deep #opsb, .deep #list span { display: none; } .deep #askb, .deep #shutb { display: inline-flex; } .deep header { justify-content: flex-end; right: .75rem; top: calc(.75rem + env(safe-area-inset-top)); } .deep header .quiet { width: 2.75rem; padding: 0; border-radius: 50%; background: var(--white); box-shadow: var(--low); color: var(--ink); }
+  .asking header { visibility: hidden; } .asking #stage { opacity: .25; }
+  /* an answer keeps its question at the top; beside it only the disc of the contents */
+  .answer header :is(#askb, #shutb) { display: none; } .answer:not(.asking) #ask { right: 4.25rem; } .answer header { top: calc(.875rem + env(safe-area-inset-top)); }
+  #ask { left: 1.25rem; right: 1.25rem; width: auto; height: 3rem; top: calc(6.25rem + env(safe-area-inset-top)); display: none; } .first-page #ask, .answer #ask, .asking #ask { display: block; } .answer #ask, .asking #ask { top: calc(.75rem + env(safe-area-inset-top)); } #key { display: none; } #q::placeholder { font-size: 1rem; }
+ 
+  #bar { left: .75rem; right: .75rem; width: auto; max-width: none; height: 4rem; bottom: calc(.75rem + env(safe-area-inset-bottom)); gap: 2px; border-radius: 1.25rem; } #bar .tool { flex: 1 1 0; height: 3.25rem; padding: 0; flex-direction: column; justify-content: center; gap: .1875rem; font-size: var(--small); line-height: 1.125rem; border-radius: .875rem; }
+  .grown #bar { height: 7rem; padding: .375rem; flex-wrap: wrap; align-content: flex-end; } .grown #opts { order: -1; width: 100%; height: 2.875rem; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; gap: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent); } #opts::-webkit-scrollbar { display: none; } #opts::before { display: none; } #opts .opt { flex: none; padding: 0 .75rem; min-width: 2.75rem; } #opts i { margin: 0 .25rem; }
+  #say { bottom: calc(5.75rem + env(safe-area-inset-bottom)); } .grown #say { bottom: calc(8.75rem + env(safe-area-inset-bottom)); } .busy.deep #say { bottom: auto; top: calc(var(--cl) - 3.5rem); } .busy.deep:has(#col.way) #say, .busy.deep:has(#col.strip) #say { top: calc(var(--cl) - 9.875rem); }
+  [data-lay=index] header { right: 0; padding: calc(.5rem + env(safe-area-inset-top)) .5rem .5rem 1.25rem; height: 3.75rem; justify-content: space-between; } [data-lay=index] :is(#askb, #list, #opsb) { display: none; } [data-lay=index] #home { display: block; } [data-lay=index] #shutb { display: inline-flex; background: none; box-shadow: none; }
+}
+
+/* a phone held across: the desk in small, the bar flat */
+@media (max-height: 499px) {
+  :root { --axis: calc(50vw - 6rem); }
+  :root { --m: 1.25rem; --tw: 17.5rem; } header, #ask { top: .625rem; } #key { display: none; }
+  #bar { bottom: .625rem; height: 3.25rem; padding: .25rem; border-radius: 1rem; } #bar .tool { padding: 0 .75rem 0 .625rem; }
+  .grown #bar { left: .75rem; max-width: calc(100vw - 1.5rem); } .grown #bar .tool:not([aria-pressed=true]) { font-size: 0; gap: 0; padding: 0 .75rem; } #opts { min-width: 0; overflow-x: auto; scrollbar-width: none; } #opts::-webkit-scrollbar { display: none; } #opts .opt { flex: none; padding: 0 .5625rem; min-width: 2.75rem; } #opts::before, #opts i { margin: 0 .25rem; } 
+  #say { bottom: 4.5rem; } [data-lay=index] header { height: 3.75rem; padding: .625rem 1.25rem .375rem; }
+}
+
+/* dark, only when the reader asks for it (设置): the same sweep with the lights down: --sweep in the tokens above */
+
+/* 少一点: the system's wish and the reader's own (js/ui/dom.js calm()) */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01s !important; animation-delay: 0s !important; transition-duration: .01s !important; transition-delay: 0s !important; } }
+.calm *, .calm *::before, .calm *::after { animation-duration: .01s !important; animation-delay: 0s !important; transition-duration: .01s !important; transition-delay: 0s !important; }
