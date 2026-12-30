@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>人体图谱</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f6f8">
+<meta name="description" content="用公开的人体数据和教科书尺寸做成的三维图谱。骨头、肌肉、血管和内脏都能单独拆下，从 1.7 米的人体一直放大到几纳米的分子。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="人体图谱">
+<meta property="og:description" content="可以逐件拆开的三维人体图谱：肌肉、骨骼、神经、血管、韧带、筋膜和内脏，从全身一路放大到细胞和分子。">
+<meta property="og:url" content="https://air-sage.github.io/human-atlas/v9/">
+<meta property="og:image" content="https://air-sage.github.io/human-atlas/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+// the reader asked for dark: before the first picture, else it flashes light
+try{ if(localStorage.getItem('atlas-theme') === 'dark'){ document.documentElement.classList.add('dark'); document.querySelector('meta[name=theme-color]').content = '#17191e'; } }catch{}
+// the plain address: the first words stand in the page and need no program
+if(!location.hash.slice(1)) document.documentElement.classList.add('plain');
+// beside the program: the body as it opens (js/ui/start.js), or the scene that the address names. A word of route.js is not a scene
+for(const f of (i => /^[\w-]+$/.test(i) && !/^(body|layers?|group|part|out|view|names|tint|apart|cut|half|move|joint|index|tour|quiz|ask|surgery)$/.test(i) ? ['scenes/' + i + '.json', 'scenes/' + i + '.pack'] : navigator.connection && navigator.connection.saveData ? [] : ['first.pack'])(location.hash.slice(1).replace(/^scene\//, '').split(/[/?]/)[0])) document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'fetch', crossOrigin: 'anonymous', href: './data/' + f }));
+// a style sheet did not come: twice more, for without it nothing on the page is where it belongs
+function restyle(l){ const n = 1 + +(l.dataset.n || 0); if(n > 2) return lost(); const c = l.cloneNode(); c.dataset.n = n; c.href = l.href.split('?')[0] + '?again=' + n; c.onload = () => dispatchEvent(new Event('resize')); setTimeout(() => l.replaceWith(c), 500 * n); }
+// a part of the program did not come: say so instead of standing there empty. Its look is written here, for the style sheets may be what is missing
+function lost(){ const e = document.getElementById('fail'); if(!e) return setTimeout(lost, 200); e.hidden = false; e.style.display = "grid"; }
+</script>
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="stylesheet" href="./css/app.css" onerror="restyle(this)">
+<link rel="stylesheet" href="./css/hand.css" onerror="restyle(this)">
+<link rel="stylesheet" href="./css/words.css" onerror="restyle(this)">
+<script type="importmap">{"imports":{"three":"./js/vendor/three.module.js"}}</script>
+<!-- start: written by tools/node/start.mjs -->
+<link rel="modulepreload" href="./js/ui/app.js">
+<link rel="modulepreload" href="./js/engine/stage.js">
+<link rel="modulepreload" href="./js/vendor/three.module.js">
+<link rel="modulepreload" href="./js/vendor/three.core.js">
+<link rel="modulepreload" href="./js/vendor/OrbitControls.js">
+<link rel="modulepreload" href="./js/engine/shaders.js">
+<link rel="modulepreload" href="./js/engine/tissues.js">
+<link rel="modulepreload" href="./js/engine/noise.js">
+<link rel="modulepreload" href="./js/engine/lod.js">
+<link rel="modulepreload" href="./js/engine/scene-loader.js">
+<link rel="modulepreload" href="./js/engine/model.js">
+<link rel="modulepreload" href="./js/engine/blocks.js">
+<link rel="modulepreload" href="./js/engine/sight.js">
+<link rel="modulepreload" href="./js/engine/loader.js">
+<link rel="modulepreload" href="./js/engine/motion.js">
+<link rel="modulepreload" href="./js/engine/pace.js">
+<link rel="modulepreload" href="./js/engine/floor.js">
+<link rel="modulepreload" href="./js/engine/camera.js">
+<link rel="modulepreload" href="./js/engine/section.js">
+<link rel="modulepreload" href="./js/engine/slice.js">
+<link rel="modulepreload" href="./js/engine/face.js">
+<link rel="modulepreload" href="./js/engine/body-motion.js">
+<link rel="modulepreload" href="./js/engine/joints.js">
+<link rel="modulepreload" href="./js/ui/dom.js">
+<link rel="modulepreload" href="./js/ui/data.js">
+<link rel="modulepreload" href="./js/ui/view.js">
+<link rel="modulepreload" href="./js/ui/shell.js">
+<link rel="modulepreload" href="./js/ui/route.js">
+<link rel="modulepreload" href="./js/ui/bar.js">
+<link rel="modulepreload" href="./js/ui/shots.js">
+<link rel="modulepreload" href="./js/engine/shots.js">
+<link rel="modulepreload" href="./js/ui/words.js">
+<link rel="modulepreload" href="./js/ui/start.js">
+<link rel="modulepreload" href="./js/ui/column.js">
+<link rel="modulepreload" href="./js/ui/search.js">
+<link rel="modulepreload" href="./js/ui/ask.js">
+<link rel="modulepreload" href="./js/ui/hand.js">
+<link rel="modulepreload" href="./js/ui/way.js">
+<link rel="modulepreload" href="./js/ui/cut.js">
+<link rel="modulepreload" href="./js/ui/marks.js">
+<link rel="modulepreload" href="./js/engine/labels.js">
+<link rel="modulepreload" href="./js/engine/midline.js">
+<link rel="modulepreload" href="./js/ui/plate.js">
+<link rel="modulepreload" href="./js/ui/apart.js">
+<link rel="modulepreload" href="./js/ui/husk.js">
+<link rel="modulepreload" href="./js/ui/open.js">
+<link rel="modulepreload" href="./js/ui/ops.js">
+<link rel="modulepreload" href="./js/ui/room.js">
+<link rel="modulepreload" href="./js/ui/names.js">
+<link rel="modulepreload" href="./js/ui/share.js">
+<link rel="modulepreload" href="./js/ui/layers.js">
+<link rel="modulepreload" href="./js/ui/contents.js">
+<link rel="modulepreload" href="./js/ui/tours.js">
+<link rel="modulepreload" href="./js/ui/moves.js">
+<link rel="modulepreload" href="./js/ui/quiz.js">
+<link rel="modulepreload" href="./js/engine/decode.worker.js">
+<link rel="modulepreload" href="./js/vendor/meshopt_decoder.mjs">
+<link rel="preload" as="fetch" crossorigin href="./data/body.json">
+<link rel="preload" as="fetch" crossorigin href="./data/scenes.json">
+<!-- /start -->
+<script type="module" src="./js/ui/app.js" onerror="lost()"></script>
+</head>
+<body class="first-page" data-tool="whole" data-lay="home" data-word="body">
+<svg id="icons" width="0" height="0" aria-hidden="true">
+  <symbol id="i-sew" viewBox="0 0 20 20"><path d="M2.6 10h14.8M5.6 6.7l1.7 6.6M9.2 6.7l1.7 6.6M12.8 6.7l1.7 6.6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 20 20"><path d="M7 4.6v10.8l8.6-5.4z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 20 20"><path d="M7.2 5v10M12.8 5v10"/></symbol>
+  <symbol id="i-down" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></symbol>
+  <symbol id="i-find" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 3.6 3.6"/></symbol>
+  <symbol id="i-whole" viewBox="0 0 20 20"><circle cx="10" cy="4.6" r="2.1"/><path d="M5.5 9.3h9M10 9.3v3.4M7.4 17.4 10 12.7l2.6 4.7"/></symbol>
+  <symbol id="i-apart" viewBox="0 0 20 20"><rect x="7.8" y="3.2" width="4.4" height="13.6" rx="2.2"/><path d="M4 5.6v8.8M16 5.6v8.8"/></symbol>
+  <symbol id="i-cut" viewBox="0 0 20 20"><path d="M6 8.2V6.4a4 4 0 0 1 8 0v1.8M6 12.8v3.8M14 12.8v3.8M2.8 10.5h14.4"/></symbol>
+  <symbol id="i-dive" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.2"/><circle cx="10" cy="10" r="3.4"/><path d="M10 10h.01"/></symbol>
+  <symbol id="i-shut" viewBox="0 0 20 20"><path d="m5.2 5.2 9.6 9.6M14.8 5.2l-9.6 9.6"/></symbol>
+  <symbol id="i-say" viewBox="0 0 20 20"><path d="M10 3.4c4 0 7 2.6 7 5.9s-3 5.9-7 5.9c-.8 0-1.5-.1-2.2-.3L4.6 16.6l.5-3C3.8 12.5 3 11 3 9.3c0-3.3 3-5.9 7-5.9Z"/></symbol>
+  <symbol id="i-move" viewBox="0 0 20 20"><path d="m6.8 7.6 3.2-3.2 3.2 3.2M6.8 12.4l3.2 3.2 3.2-3.2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 20 20"><rect x="3.4" y="3.4" width="5.2" height="5.2" rx="1.6"/><rect x="11.4" y="3.4" width="5.2" height="5.2" rx="1.6"/><rect x="3.4" y="11.4" width="5.2" height="5.2" rx="1.6"/><rect x="11.4" y="11.4" width="5.2" height="5.2" rx="1.6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 20 20"><path d="m12 5-5 5 5 5"/></symbol>
+  <symbol id="i-next" viewBox="0 0 20 20"><path d="m8 5 5 5-5 5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 20 20"><path d="M2.6 10c1.7-3.2 4.3-4.8 7.4-4.8s5.7 1.6 7.4 4.8c-1.7 3.2-4.3 4.8-7.4 4.8S4.3 13.2 2.6 10Z"/><circle cx="10" cy="10" r="2.3"/></symbol>
+  <symbol id="i-closed" viewBox="0 0 20 20"><path d="M2.8 9c1.8 2.6 4.2 3.9 7.2 3.9S15.4 11.6 17.2 9M10 13v2.4M5.2 12l-1.3 1.9M14.8 12l1.3 1.9"/></symbol>
+  <symbol id="i-half" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.4"/><path d="M10 3.6v12.8M12.6 4.2v11.6M15 6v8"/></symbol>
+  <symbol id="i-only" viewBox="0 0 20 20"><circle cx="10" cy="10" r="2.6"/><path d="M3.4 6.6V3.4h3.2M13.4 3.4h3.2v3.2M16.6 13.4v3.2h-3.2M6.6 16.6H3.4v-3.2"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 20 20"><path d="M7 4.4 3.6 7.8 7 11.2M3.8 7.8h7.8a4.4 4.4 0 0 1 0 8.8H8.2"/></symbol>
+  <symbol id="i-yes" viewBox="0 0 20 20"><path d="m4.2 10.6 3.8 3.8 7.8-8.6"/></symbol>
+  <symbol id="i-call" viewBox="0 0 20 20"><path d="M4.2 3.8h2.9l1.3 3.5-1.7 1.3a9.6 9.6 0 0 0 4.7 4.7l1.3-1.7 3.5 1.3v2.9c0 .5-.4.9-.9.9C8.9 16.4 3.6 11.1 3.3 4.7c0-.5.4-.9.9-.9Z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 20 20"><path d="M10 3v3.4M10 13.6V17M3 10h3.4M13.6 10H17M5.1 5.1l2.4 2.4M12.5 12.5l2.4 2.4M14.9 5.1l-2.4 2.4M7.5 12.5l-2.4 2.4"/></symbol>
+  <symbol id="i-set" viewBox="0 0 20 20"><path d="M3.4 6.2h7.2M14.8 6.2h1.8M3.4 13.8h1.8M9.4 13.8h7.2"/><circle cx="12.7" cy="6.2" r="2"/><circle cx="7.3" cy="13.8" r="2"/></symbol>
+</svg>
+
+<header>
+  <button type="button" id="home">人体图谱</button>
+  <nav aria-label="去哪里"><button type="button" class="quiet" id="list"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg><span>目录</span></button><button type="button" class="quiet" id="opsb" data-act="ops"><svg class="ico" aria-hidden="true"><use href="#i-sew"/></svg><span>手术</span></button><button type="button" class="quiet" id="askb" aria-label="问一句，或输入名称"><svg class="ico" aria-hidden="true"><use href="#i-find"/></svg></button><button type="button" class="quiet" id="shutb" aria-label="回到整个身体"><svg class="ico" aria-hidden="true"><use href="#i-shut"/></svg></button></nav>
+</header>
+<form id="ask" role="search"><svg class="ico" aria-hidden="true"><use href="#i-find"/></svg><input id="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="问一句，或输入名称" aria-label="问一句，或输入名称" role="combobox" aria-expanded="false" aria-controls="find" aria-autocomplete="list"><span id="key" aria-hidden="true">/</span><button type="button" id="wipe" aria-label="清空"><svg class="ico" aria-hidden="true"><use href="#i-shut"/></svg></button><div id="find" role="listbox" aria-label="建议"></div></form>
+<nav id="col" aria-label="身体的层"></nav>
+<section id="text" aria-label="说明"><!-- early: written by tools/node/early.mjs --><div class="early"><h1>人体，<wbr>拆成&nbsp;3,167&nbsp;件</h1><div class="more"><p class="lead">先<wbr>来的是<wbr>一具<wbr>轻的<wbr>身体，<wbr>已经<wbr>可以<wbr>转、<wbr>可以<wbr>点。</p><p class="body"><span>颜色<wbr>和<wbr>细节<wbr>一层<wbr>一层<wbr>跟上，</span><span data-left="">还差 11.0 MB</span>。</p><h2>可以这样问</h2><div class="asks"><button data-act="ask" data-ask="小腿抽筋是哪块肌肉？" type="button">小腿抽筋是哪块肌肉？</button><button data-act="ask" data-ask="心脏靠什么供血？" type="button">心脏靠什么供血？</button><button data-act="ask" data-ask="脉搏摸的是哪条动脉？" type="button">脉搏摸的是哪条动脉？</button></div><h2>也可以看</h2><div class="asks"><button data-go="surgery" type="button">手术怎么做：16 台，一步一步看</button></div></div></div><!-- /early --></section>
+<div id="step"></div>
+<section id="index" aria-label="目录"></section>
+<h1 id="title"></h1>
+<label id="spread"><span></span><input type="range" min="0" max="100" value="100" aria-label="拆开多少"><span></span></label>
+<div id="organs" role="group" aria-label="拆开哪一样"></div>
+<div id="bar" role="toolbar" aria-label="怎么看">
+  <button type="button" class="tool" data-tool="whole" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-whole"/></svg>整体</button>
+  <button type="button" class="tool" data-tool="apart"><svg class="ico" aria-hidden="true"><use href="#i-apart"/></svg>拆开</button>
+  <button type="button" class="tool" data-tool="cut"><svg class="ico" aria-hidden="true"><use href="#i-cut"/></svg>剖切</button>
+  <button type="button" class="tool" data-tool="micro"><svg class="ico" aria-hidden="true"><use href="#i-dive"/></svg>往里看</button>
+  <div id="opts" role="group" aria-label="这个工具的选择"></div>
+</div>
+<main id="stage" tabindex="0" role="application" aria-label="人体模型">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <svg id="lines" aria-hidden="true"></svg><div id="names"></div>
+  <button type="button" id="knob" role="slider" aria-orientation="vertical" aria-label="切面的高度" hidden><svg class="ico" aria-hidden="true"><use href="#i-move"/></svg></button>
+  <div id="film"></div><div id="rule" aria-hidden="true"></div><div id="tag" aria-hidden="true"></div>
+</main>
+<div id="say" role="status"></div>
+<div id="live" class="off" aria-live="polite"></div>
+<div id="fail" hidden style="position:fixed;inset:0;z-index:60;background:#f5f6f8;color:#15181e;font:15px/25px -apple-system,'PingFang SC',sans-serif;place-content:center;text-align:center"><b style="font-size:28px;line-height:38px">图谱没有取全</b><p style="margin:12px 0 24px">网络可能断了，或者太慢。</p><button type="button" onclick="location.reload()" style="justify-self:center;height:44px;padding:0 20px;border:0;border-radius:12px;background:#15181e;color:#fff;font:500 15px/44px inherit">再试一次</button></div>
+<noscript>这个图谱需要打开浏览器的 JavaScript。</noscript>
+</body>
+</html>
